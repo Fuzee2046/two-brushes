@@ -1,0 +1,71 @@
+// Prisma 数据库模型定义（SQLite 开发版）
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// 用户表
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatar    String?
+  stories   Story[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 故事表（status 用 String 代替 enum，SQLite 不支持 enum）
+model Story {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String   @default("我的爱情故事")
+  rawContent      String   // 用户原始输入
+  polishedContent String?  // AI 润色后的完整文本
+  status          String   @default("DRAFT") // DRAFT/POLISHING/SPLITTING/GENERATING_IMAGES/READY/EXPORTED
+  isPublic        Boolean  @default(false)
+  chapters        Chapter[]
+  bookConfig      BookConfig?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 章节表
+model Chapter {
+  id          String  @id @default(cuid())
+  storyId     String
+  story       Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  orderIndex  Int
+  title       String
+  content     String
+  imagePrompt String  // 给图像 AI 的提示词
+  images      Image[]
+}
+
+// 插图表
+model Image {
+  id         String   @id @default(cuid())
+  chapterId  String
+  chapter    Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  url        String
+  provider   String
+  prompt     String
+  isSelected Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+// 绘本配置表
+model BookConfig {
+  id       String  @id @default(cuid())
+  storyId  String  @unique
+  story    Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  style    String  @default("watercolor")
+  template String  @default("vertical")
+  coverUrl String?
+}

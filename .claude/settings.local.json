@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-pnpm --turbopack)",
+      "Read(//d/2_Projects/ClaudeCode/**)",
+      "Bash(npx create-next-app@latest two-brushes --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-pnpm --turbopack)",
+      "Bash(npx create-next-app@latest two-brushes --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-pnpm --turbopack --no-react-compiler)",
+      "Bash(npx create-next-app@latest two-brushes --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\")",
+      "Bash(npm install:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npx shadcn@latest init --defaults)",
+      "Bash(npx shadcn@latest add button card input textarea badge separator --overwrite)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(rm:*)",
+      "Bash(find /d/2_Projects/ClaudeCode/two-brushes -maxdepth 2 -name .env* -o -name *.env)",
+      "WebFetch(domain:api-docs.deepseek.com)",
+      "Bash(taskkill /F /IM node.exe)",
+      "Bash(xargs grep:*)",
+      "Bash(cmd /c \"npx kill-port 3000 2>&1 || netstat -ano | findstr :3000\")",
+      "Bash(gh auth:*)"
+    ]
+  }
+}
